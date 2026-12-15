@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { kickoff } from '../data/kickoff';
+---
+
+<Layout
+  title="Kickoff meeting – AIFORIA"
+  description={`${kickoff.title}. AIFORIA kickoff meeting, co-organised with EuCAIF, ${kickoff.dates}, ${kickoff.venue}.`}
+>
+<Header />
+
+<main>
+  <section class="hero event-hero">
+    <div class="container">
+      <p class="label">AIFORIA kickoff meeting, co-organised with EuCAIF</p>
+      <h1 class="event-title">{kickoff.title}</h1>
+      <p class="event-when">{kickoff.dates} · {kickoff.venue}</p>
+      {kickoff.registrationUrl && (
+        <div class="actions">
+          <a class="btn btn-primary" href={kickoff.registrationUrl} target="_blank" rel="noopener">Register ↗</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container event-body">
+      <p class="event-intro">
+        The kickoff meeting of the COST Action AIFORIA invites researchers working at the boundary of AI and
+        fundamental physics to spend three days at CERN. Together we will map what we do (ML methods), how we
+        do it (agents and infrastructure) and who will do it next (training and vision).
+      </p>
+
+      <h2>Format</h2>
+      <p>
+        This is a working meeting, not a conference. Short, forward-looking invited talks open each day, and
+        most of the time is reserved for structured discussion in small groups that mix physics domains. All
+        participants will be asked to submit open questions beforehand. Early-career researchers will have
+        their own channel for input.
+      </p>
+
+      <h2>Outcome</h2>
+      <p>
+        The results will be condensed into a short community statement of grand challenges for AI in
+        fundamental physics, published jointly by AIFORIA and EuCAIF.
+      </p>
+
+      <h2>Participation</h2>
+      <p>
+        The meeting is open to everyone, not only AIFORIA and EuCAIF members. Places are limited to about
+        60–70 participants. Limited travel support will be available, in particular for young researchers and
+        participants from COST Inclusiveness Target Countries. Other participants cover their own costs.
+      </p>
+
+      <h2>Registration</h2>
+      {kickoff.registrationUrl
+        ? <p>Please register on the <a href={kickoff.registrationUrl} target="_blank" rel="noopener">registration page</a>.</p>
+        : <p>Details will be announced on this page.</p>}
+
+      <h2>Organisers</h2>
+      <p>
+        <strong>Scientific organising committee:</strong> {kickoff.soc.join(', ')}{kickoff.socOpen && '; further members to be announced'}
+      </p>
+      <p><strong>Local organising committee:</strong> {kickoff.loc.join(', ')}</p>
+    </div>
+  </section>
+</main>
+
+<Footer />
+</Layout>
