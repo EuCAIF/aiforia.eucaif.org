@@ -1,0 +1,16 @@
+---
+import { action } from '../data/action';
+---
+<footer>
+  <div class="footer-inner">
+    <p class="ack">
+      This website is based upon work from COST Action AIFORIA, {action.number}, supported by COST
+      (European Cooperation in Science and Technology).
+    </p>
+    <p class="footer-links">
+      <a href={action.costUrl} target="_blank" rel="noopener">COST Action {action.number}</a>
+      <a href="https://eucaif.org">eucaif.org</a>
+      <span>© {new Date().getFullYear()} AIFORIA</span>
+    </p>
+  </div>
+</footer>

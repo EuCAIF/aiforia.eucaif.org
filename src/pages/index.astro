@@ -1,18 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-
-// Facts from the official COST Action page.
-const action = {
-  number: 'CA25172',
-  title: 'Artificial Intelligence for Fundamental Physics: Open Roadmapping and Inclusive Actions',
-  period: '9 October 2026 – 8 October 2030',
-  costUrl: 'https://www.cost.eu/actions/CA25172/',
-  mouUrl: 'https://e-services.cost.eu/files/domain_files/CA/Action_CA25172/mou/CA25172-e.pdf',
-  applyUrl: 'https://e-services.cost.eu/action/CA25172/working-groups/apply',
-  ecostUrl: 'https://e-services.cost.eu/',
-  cncUrl: 'https://www.cost.eu/about/who-is-who/#tabs+Name:National%20Coordinators',
-};
+import { action } from '../data/action';
+import { kickoff } from '../data/kickoff';
 
 // Leadership as listed on the COST Action page; affiliations in parentheses on the page.
 const workingGroups = [
@@ -48,18 +40,7 @@ const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.aff
 
 <Layout title="AIFORIA – COST Action CA25172">
 
-<header class="top">
-  <div class="top-inner">
-    <a class="brand" href="/">AIFORIA</a>
-    <nav class="top-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#working-groups">Working groups</a>
-      <a href="#join">How to join</a>
-      <a href="https://eucaif.org/" target="_blank" rel="noopener">EuCAIF ↗</a>
-      <a href={action.costUrl} target="_blank" rel="noopener">COST Action page ↗</a>
-    </nav>
-  </div>
-</header>
+<Header />
 
 <main>
   <section class="hero">
@@ -71,6 +52,23 @@ const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.aff
         <a class="btn btn-primary" href="#join">Join the Action</a>
         <a class="btn btn-secondary" href={action.costUrl} target="_blank" rel="noopener">Official COST Action page ↗</a>
       </div>
+    </div>
+  </section>
+
+  <section id="kickoff" class="teaser">
+    <div class="container">
+      <a class="teaser-card" href="/kickoff/">
+        <div class="teaser-when">
+          <span class="label">Kickoff meeting</span>
+          <span class="teaser-date">{kickoff.dates}</span>
+          <span>{kickoff.venue}</span>
+        </div>
+        <div>
+          <h2>{kickoff.title}</h2>
+          <p>Open to everyone, co-organised with EuCAIF.{!kickoff.registrationUrl && ' Registration details will follow.'}</p>
+          <span class="teaser-more">Read more →</span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -153,18 +151,6 @@ const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.aff
   </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <p class="ack">
-      This website is based upon work from COST Action AIFORIA, {action.number}, supported by COST
-      (European Cooperation in Science and Technology).
-    </p>
-    <p class="footer-links">
-      <a href={action.costUrl} target="_blank" rel="noopener">COST Action {action.number}</a>
-      <a href="https://eucaif.org">eucaif.org</a>
-      <span>© {new Date().getFullYear()} AIFORIA</span>
-    </p>
-  </div>
-</footer>
+<Footer />
 
 </Layout>
