@@ -123,6 +123,10 @@ section { padding: 4.5rem var(--gutter); }
 .event-body h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; }
 .event-body p + p { margin-top: 0.75rem; }
 .event-body strong { font-weight: 500; color: var(--text); }
+.key-dates { margin-top: 1.25rem; border-top: 1px solid var(--border-strong); }
+.key-dates > div { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border-strong); }
+.key-dates dt { font-weight: 500; color: var(--navy); }
+.key-dates dd { color: var(--text-body); }
 
 /* Footer */
 footer { background: var(--bg-footer); color: var(--footer-text); padding: 2rem var(--gutter); font-size: 0.85rem; }
@@ -139,5 +143,6 @@ footer a:hover { color: var(--footer-text); }
   .wg-grid { grid-template-columns: 1fr; }
   .teaser { padding-top: 0; }
   .teaser-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+  .key-dates > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .top-nav { gap: 1rem; }
 }
