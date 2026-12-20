@@ -65,7 +65,7 @@ const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.aff
         </div>
         <div>
           <h2>{kickoff.title}</h2>
-          <p>Open to everyone, co-organised with EuCAIF.{!kickoff.registrationUrl && ' Registration details will follow.'}</p>
+          <p>Open to everyone, co-organised with EuCAIF. Registration: {kickoff.registrationPeriod}. {kickoff.fee}</p>
           <span class="teaser-more">Read more →</span>
         </div>
       </a>

@@ -118,11 +118,29 @@ section { padding: 4.5rem var(--gutter); }
 .event-hero { padding-top: 4.5rem; padding-bottom: 4rem; }
 .event-title { font-family: var(--font-heading); font-weight: 400; color: var(--navy); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; max-width: 22em; }
 .event-when { font-size: 1.25rem; font-weight: 500; color: var(--text); margin-top: 1.25rem; }
+/* Banner behind the kickoff title: the image keeps its network on the right, the title sits on
+   the calm left part, and a navy fade keeps the text readable where they overlap. */
+.event-hero-banner {
+  position: relative; background: var(--navy) url('/images/kickoff-banner.webp') right center / cover no-repeat;
+  padding-top: 6rem; padding-bottom: 6rem;
+}
+.event-hero-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(27,31,75,0.96) 0%, rgba(27,31,75,0.9) 32%, rgba(27,31,75,0.45) 55%, rgba(27,31,75,0) 75%);
+}
+.event-hero-banner .container { position: relative; }
+.event-hero-banner .label { color: #f08a7b; }
+.event-hero-banner .event-title { color: #fff; max-width: 15em; font-size: clamp(2rem, 4vw, 2.9rem); }
+.event-hero-banner .event-when { color: rgba(255,255,255,0.92); }
 .event-body > * { max-width: var(--measure); }
 .event-intro { font-size: 1.125rem; color: var(--text); }
 .event-body h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; }
 .event-body p + p { margin-top: 0.75rem; }
 .event-body strong { font-weight: 500; color: var(--text); }
+.key-dates { margin-top: 1.25rem; border-top: 1px solid var(--border-strong); }
+.key-dates > div { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border-strong); }
+.key-dates dt { font-weight: 500; color: var(--navy); }
+.key-dates dd { color: var(--text-body); }
 
 /* Footer */
 footer { background: var(--bg-footer); color: var(--footer-text); padding: 2rem var(--gutter); font-size: 0.85rem; }
@@ -139,5 +157,8 @@ footer a:hover { color: var(--footer-text); }
   .wg-grid { grid-template-columns: 1fr; }
   .teaser { padding-top: 0; }
   .teaser-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+  .key-dates > div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .event-hero-banner { padding-top: 3.5rem; padding-bottom: 3.5rem; background-position: 62% center; }
+  .event-hero-banner::before { background: rgba(27,31,75,0.8); }
   .top-nav { gap: 1rem; }
 }

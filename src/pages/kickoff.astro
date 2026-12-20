@@ -13,16 +13,14 @@ import { kickoff } from '../data/kickoff';
 <Header />
 
 <main>
-  <section class="hero event-hero">
+  <section class="hero event-hero event-hero-banner">
     <div class="container">
       <p class="label">AIFORIA kickoff meeting, co-organised with EuCAIF</p>
       <h1 class="event-title">{kickoff.title}</h1>
       <p class="event-when">{kickoff.dates} · {kickoff.venue}</p>
-      {kickoff.registrationUrl && (
-        <div class="actions">
-          <a class="btn btn-primary" href={kickoff.registrationUrl} target="_blank" rel="noopener">Register ↗</a>
-        </div>
-      )}
+      <div class="actions">
+        <a class="btn btn-primary" href={kickoff.indicoUrl} target="_blank" rel="noopener">Registration and details on Indico ↗</a>
+      </div>
     </div>
   </section>
 
@@ -55,10 +53,23 @@ import { kickoff } from '../data/kickoff';
         participants from COST Inclusiveness Target Countries. Other participants cover their own costs.
       </p>
 
-      <h2>Registration</h2>
-      {kickoff.registrationUrl
-        ? <p>Please register on the <a href={kickoff.registrationUrl} target="_blank" rel="noopener">registration page</a>.</p>
-        : <p>Details will be announced on this page.</p>}
+      <h2>Registration and key dates</h2>
+      <p>
+        Registration is through the <a href={kickoff.indicoUrl} target="_blank" rel="noopener">Indico page of the meeting</a>,
+        which also has the details on accommodation and travel. {kickoff.fee}
+      </p>
+      <p>
+        Financial support is requested as part of the registration. Further details will be provided
+        when registration opens.
+      </p>
+      <dl class="key-dates">
+        {kickoff.keyDates.map(k => (
+          <div>
+            <dt>{k.date}</dt>
+            <dd>{k.text}</dd>
+          </div>
+        ))}
+      </dl>
 
       <h2>Organisers</h2>
       <p>
