@@ -14,8 +14,8 @@ export const kickoff = {
     { date: 'Monday 15 February 2027', text: 'Registration deadline' },
     { date: 'Tuesday 2 – Thursday 4 March 2027', text: 'Kickoff meeting at CERN' },
   ],
-  soc: ['Thea Aarrestad', 'James Alvey', 'Ik Siong Heng', 'Verena Kain', 'Judith Katzy', 'Christoph Weniger', 'Gabrijela Zaharijas'],
+  soc: ['Thea Aarrestad', 'James Alvey', 'Caterina Doglioni', 'Ik Siong Heng', 'Andreas Ipp', 'Verena Kain', 'Judith Katzy', 'Melissa Lopez', 'Christoph Weniger', 'Gabrijela Zaharijas'],
   // Set to false once the committee is complete.
-  socOpen: true,
+  socOpen: false,
   loc: ['Verena Kain', 'Christoph Weniger'],
 };
