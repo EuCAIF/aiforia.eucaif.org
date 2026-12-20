@@ -128,7 +128,11 @@ section { padding: 4.5rem var(--gutter); }
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(27,31,75,0.96) 0%, rgba(27,31,75,0.9) 32%, rgba(27,31,75,0.45) 55%, rgba(27,31,75,0) 75%);
 }
-.event-hero-banner .container { position: relative; }
+#kickoff-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: none; }
+.event-hero-banner::before { z-index: 1; }
+.event-hero-banner.is-animated { background-image: none; }
+.event-hero-banner.is-animated #kickoff-canvas { display: block; }
+.event-hero-banner .container { position: relative; z-index: 2; }
 .event-hero-banner .label { color: #f08a7b; }
 .event-hero-banner .event-title { color: #fff; max-width: 15em; font-size: clamp(2rem, 4vw, 2.9rem); }
 .event-hero-banner .event-when { color: rgba(255,255,255,0.92); }

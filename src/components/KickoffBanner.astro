@@ -1,0 +1,121 @@
+---
+// Animated background for the kickoff hero: drifting stars, a slowly breathing node
+// network, gravitational-wave rings and one coral node with a line leading out of frame.
+// It replaces the static banner image when motion is allowed; with "reduce motion" on,
+// or without JavaScript, the image stays.
+---
+<canvas id="kickoff-canvas" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.getElementById('kickoff-canvas') as HTMLCanvasElement | null;
+  const hero = canvas?.closest('.event-hero-banner') as HTMLElement | null;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && hero && !reduced) {
+    const ctx = canvas.getContext('2d')!;
+    const CORAL = '#e0523f';
+    const white = (a: number) => `rgba(220,235,255,${a})`;
+    const COLUMNS = 5, ROWS = 5;
+    let W = 0, H = 0;
+
+    const stars = Array.from({ length: 250 }, () => ({
+      x: Math.random(), y: Math.random(),
+      size: Math.random() * 1.5 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.1 + Math.random() * 0.3,
+    }));
+
+    const nodes: { x: number; y: number; phase: number; speed: number; size: number }[] = [];
+    for (let c = 0; c < COLUMNS; c++) for (let r = 0; r < ROWS; r++) {
+      nodes.push({
+        x: 0.38 + c * 0.12 + (Math.random() - 0.5) * 0.045,
+        y: 0.25 + r * 0.12 + (Math.random() - 0.5) * 0.08,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.2 + Math.random() * 0.2,
+        size: 1 + Math.random() * 1.5,
+      });
+    }
+    // Connections between neighbouring columns, chosen once so they do not flicker.
+    const edges: [number, number][] = [];
+    nodes.forEach((_, i) => nodes.forEach((_, j) => {
+      if (Math.floor(j / ROWS) === Math.floor(i / ROWS) + 1 && Math.random() < 0.45) edges.push([i, j]);
+    }));
+
+    const waves: { radius: number; alpha: number }[] = [];
+    let nextWave = 2;
+
+    function resize() {
+      const rect = canvas!.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      canvas!.width = W * dpr; canvas!.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(time: number, dt: number) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Stars
+      for (const s of stars) {
+        const x = s.x * W + Math.sin(time * s.speed + s.phase) * 3;
+        const y = s.y * H + Math.cos(time * s.speed + s.phase) * 2;
+        ctx.fillStyle = white(0.35 + 0.25 * Math.sin(time + s.phase));
+        ctx.beginPath(); ctx.arc(x, y, s.size, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Network
+      const pos = nodes.map(n => ({
+        x: n.x * W + Math.sin(time * n.speed + n.phase) * 3,
+        y: n.y * H + Math.cos(time * n.speed + n.phase) * 3,
+      }));
+      ctx.lineWidth = 0.6;
+      for (const [i, j] of edges) {
+        ctx.strokeStyle = white(0.12 + 0.12 * Math.sin(time * 0.5 + i));
+        ctx.beginPath(); ctx.moveTo(pos[i].x, pos[i].y); ctx.lineTo(pos[j].x, pos[j].y); ctx.stroke();
+      }
+      pos.forEach((p, i) => {
+        const n = nodes[i];
+        ctx.fillStyle = white(0.9);
+        ctx.beginPath(); ctx.arc(p.x, p.y, n.size * (1 + 0.2 * Math.sin(time * 1.5 + n.phase)), 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Gravitational-wave rings from one source
+      if (time > nextWave) { waves.push({ radius: 0, alpha: 0.3 }); nextWave = time + 4 + Math.random() * 5; }
+      ctx.lineWidth = 0.7;
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const w = waves[i];
+        w.radius += 21 * dt; w.alpha -= 0.042 * dt;
+        if (w.alpha <= 0) { waves.splice(i, 1); continue; }
+        ctx.strokeStyle = white(w.alpha);
+        ctx.beginPath(); ctx.arc(W * 0.72, H * 0.28, w.radius, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Coral node, its line out of the frame, and a pulse travelling along it
+      const cx = W * 0.79, cy = H * 0.5, ex = W, ey = H * 0.38;
+      ctx.fillStyle = CORAL; ctx.strokeStyle = CORAL; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, 3 * (1 + 0.12 * Math.sin(time * 1.2)), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+      const t = (time * 0.035) % 1;
+      ctx.beginPath(); ctx.arc(cx + (ex - cx) * t, cy + (ey - cy) * t, 2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    hero.classList.add('is-animated');
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Same pace as the original (0.006 per frame at 60 fps), independent of the frame rate.
+    let time = 0, last = performance.now(), running = true;
+    function frame(now: number) {
+      if (!running) return;
+      const dt = Math.min((now - last) / 1000, 0.1); last = now;
+      time += dt * 0.36;
+      draw(time, dt);
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(([e]) => {
+      const was = running; running = e.isIntersecting;
+      if (running && !was) { last = performance.now(); requestAnimationFrame(frame); }
+    }, { threshold: 0.01 }).observe(canvas);
+    requestAnimationFrame(frame);
+  }
+</script>
