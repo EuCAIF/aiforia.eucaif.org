@@ -6,22 +6,22 @@ import '../styles/global.css';
 import { action } from '../data/action';
 import { kickoff } from '../data/kickoff';
 
-// Leadership as listed on the COST Action page; affiliations in parentheses on the page.
+// Leadership of each working group. The lead is listed first.
 const workingGroups = [
   {
     id: 'WG1',
     title: 'AI Methods for Discoveries in Fundamental Physics',
-    leader: { name: 'James Alvey', affiliation: 'University of Cambridge' },
-    team: [
-      { name: 'Luisa Lucie-Smith', affiliation: 'University of Hamburg' },
+    people: [
+      { name: 'James Alvey', affiliation: 'University of Cambridge' },
       { name: 'Veronica Sanz', affiliation: 'University of Sussex and University of Valencia' },
+      { name: 'Luisa Lucie-Smith', affiliation: 'University of Hamburg' },
     ],
   },
   {
     id: 'WG2',
     title: 'Shared Infrastructure, Tools and Benchmarks for AI in Fundamental Physics',
-    leader: { name: 'Thea Aarrestad', affiliation: 'ETH Zurich' },
-    team: [
+    people: [
+      { name: 'Thea Aarrestad', affiliation: 'ETH Zurich' },
       { name: 'Daniel Murnane', affiliation: 'Niels Bohr Institute' },
       { name: 'Gianluca Inguglia', affiliation: 'Marietta Blau Institute, Austrian Academy of Sciences' },
     ],
@@ -29,12 +29,38 @@ const workingGroups = [
   {
     id: 'WG3',
     title: 'Training, Community building & Open Roadmapping',
-    leader: { name: 'Gabrijela Zaharijas', affiliation: 'University of Nova Gorica' },
-    team: [
+    people: [
+      { name: 'Gabrijela Zaharijas', affiliation: 'University of Nova Gorica' },
       { name: 'Gert Aarts', affiliation: 'Bielefeld University' },
     ],
   },
 ];
+
+// The rest of the core group. Within each role the coordinator is listed first.
+const coreRoles = [
+  {
+    role: 'Chair and Vice-Chair',
+    people: [
+      { name: 'Christoph Weniger', affiliation: 'University of Amsterdam' },
+      { name: 'Verena Kain', affiliation: 'CERN' },
+    ],
+  },
+  {
+    role: 'Grant awarding',
+    people: [
+      { name: 'Nicolina Pop', affiliation: 'Politehnica University of Timișoara' },
+      { name: 'Kalina Dimitrova', affiliation: 'Sofia University' },
+    ],
+  },
+  {
+    role: 'Science communication',
+    people: [
+      { name: 'Toni Sculac', affiliation: 'University of Split' },
+      { name: 'Judit Pérez Romero', affiliation: 'IFIC, University of Valencia' },
+    ],
+  },
+];
+const coreGroupSize = workingGroups.reduce((n, wg) => n + wg.people.length, 0) + coreRoles.reduce((n, r) => n + r.people.length, 0);
 const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.affiliation})`;
 ---
 
@@ -109,19 +135,38 @@ const person = (p: { name: string; affiliation: string }) => `${p.name} (${p.aff
           <article class="wg-card">
             <span class="wg-id">{wg.id}</span>
             <h3>{wg.title}</h3>
-            <dl class="wg-people">
-              <dt>Leader</dt>
-              <dd>{person(wg.leader)}</dd>
-              <dt>Leadership team</dt>
-              {wg.team.map(p => <dd>{person(p)}</dd>)}
-            </dl>
+            <ul class="wg-people">
+              {wg.people.map(p => <li>{person(p)}</li>)}
+            </ul>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="join" class="band">
+  <section id="core-group" class="band">
+    <div class="container">
+      <p class="label">Core group</p>
+      <h2>The AIFORIA core group</h2>
+      <p class="intro">
+        The Action is coordinated by a core group of {coreGroupSize} people: the Chair and Vice-Chair, the
+        leadership of the three working groups listed above, and the coordinators for grant awarding and
+        science communication.
+      </p>
+      <div class="wg-grid">
+        {coreRoles.map(r => (
+          <article class="wg-card">
+            <h3>{r.role}</h3>
+            <ul class="wg-people">
+              {r.people.map(p => <li>{person(p)}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
     <div class="container">
       <p class="label">How to join</p>
       <h2>Join AIFORIA</h2>
